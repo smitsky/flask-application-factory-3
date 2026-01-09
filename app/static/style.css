@@ -1,0 +1,53 @@
+
+    /* 1. Reset defaults */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body { 
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        background-color: #f4f7f6; 
+        color: #333;
+        line-height: 1.6;
+    }
+
+    /* 2. Navigation */
+    nav { 
+        background: #2c3e50; 
+        padding: 1rem 10%; 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center;
+        color: white;
+    }
+    nav a { color: #bdc3c7; text-decoration: none; margin-left: 15px; }
+    nav a:hover { color: white; }
+
+    /* 3. Main Container */
+    main { 
+        max-width: 500px; 
+        margin: 3rem auto; 
+        background: white; 
+        padding: 2.5rem; 
+        border-radius: 10px; 
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+    }
+
+    /* 4. Form Elements */
+    h1, h2 { margin-bottom: 1.5rem; color: #2c3e50; }
+    input { 
+        width: 100%; 
+        padding: 12px; 
+        margin-bottom: 1rem; 
+        border: 1px solid #ddd; 
+        border-radius: 5px; 
+    }
+    button { 
+        width: 100%; 
+        padding: 12px; 
+        background-color: #3498db; 
+        color: white; 
+        border: none; 
+        border-radius: 5px; 
+        cursor: pointer; 
+        font-size: 1rem;
+    }
+    button:hover { background-color: #2980b9; }

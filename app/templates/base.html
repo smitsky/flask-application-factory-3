@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html> 
+<head> 
+	<title>{% block title %}{% endblock %} - My App</title> 
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head> 
+	<body> 
+		<nav> <a href="{{ url_for('auth.index') }}" style="color:white">Home</a>
+			  <a href="{{ url_for('auth.login') }}" style="color:white">Login</a>
+			  <a href="{{ url_for('auth.register') }}" style="color:white">Register</a> 
+		</nav> 
+		<main> {% block content %}{% endblock %} </main>
+	</body>
+</html>
