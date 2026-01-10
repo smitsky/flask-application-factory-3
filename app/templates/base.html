@@ -5,10 +5,21 @@
 	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head> 
 	<body> 
-		<nav> <a href="{{ url_for('auth.index') }}" style="color:white">Home</a>
+		<nav> <a href="{{ url_for('index') }}" style="color:white">Home</a>
 			  <a href="{{ url_for('auth.login') }}" style="color:white">Login</a>
 			  <a href="{{ url_for('auth.register') }}" style="color:white">Register</a> 
 		</nav> 
-		<main> {% block content %}{% endblock %} </main>
+		<main>
+			{% with messages = get_flashed_messages() %}
+      			{% if messages %}
+        			{% for message in messages %}
+          				<div style="background: #ffcccc; color: #cc0000; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
+            				{{ message }}
+          				</div>
+        			{% endfor %}
+      			{% endif %}
+    		{% endwith %} 
+			{% block content %}{% endblock %}
+		</main>
 	</body>
 </html>

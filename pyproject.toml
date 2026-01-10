@@ -3,6 +3,7 @@ name = "my_app"
 version = "0.1.0"
 dependencies = [
     "flask",
+    "pytest",
 ]
 
 [build-system]
@@ -11,3 +12,7 @@ build-backend = "setuptools.build_meta"
 
 [project.scripts]
 run-my-app = "my_app:create_app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]  # This tells it to only look for folders starting with 'app'
