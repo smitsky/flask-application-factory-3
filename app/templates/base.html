@@ -5,9 +5,18 @@
 	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head> 
 	<body> 
-		<nav> <a href="{{ url_for('index') }}" style="color:white">Home</a>
-			  <a href="{{ url_for('auth.login') }}" style="color:white">Login</a>
-			  <a href="{{ url_for('auth.register') }}" style="color:white">Register</a> 
+		<nav>
+		    <div class="nav-links">
+		        <a href="{{ url_for('index') }}">Home</a>
+		        
+		        {% if session.get('user_id') %}
+		            <span style="color: #ccc;">Welcome, {{ session['user_id'] }}</span>
+		            <a href="{{ url_for('auth.logout') }}">Logout</a>
+		        {% else %}
+		            <a href="{{ url_for('auth.login') }}">Login</a>
+		            <a href="{{ url_for('auth.register') }}">Register</a>
+		        {% endif %}
+		    </div>
 		</nav> 
 		<main>
 			{% with messages = get_flashed_messages() %}
